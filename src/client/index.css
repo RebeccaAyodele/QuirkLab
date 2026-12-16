@@ -1,0 +1,240 @@
+@import 'tailwindcss';
+
+@theme {
+  /* Warm cheerful tabletop palette */
+  --color-cream: #fbf6ec;
+  --color-paper: #fffdf7;
+  --color-paper-warm: #f3ead8;
+  --color-paper-rule: #e4d8c0;
+
+  /* Playful toy housing & accents */
+  --color-butter: #f9d86a;
+  --color-butter-deep: #e8be3e;
+  --color-sky: #7ec8f6;
+  --color-sky-soft: #dff1fd;
+  --color-sky-deep: #4ba5e3;
+
+  /* Crisp deep ink for contrast & tactile outlines */
+  --color-ink: #1e2430;
+  --color-ink-muted: #5d6473;
+
+  /* Verdict colors (reserved for ACCEPTED / REJECTED) */
+  --color-mint: #6be2a3;
+  --color-mint-soft: #e3f9ec;
+  --color-mint-ink: #176b41;
+  --color-coral: #f5735d;
+  --color-coral-soft: #fde8e4;
+  --color-coral-ink: #a32c19;
+
+  /* Expressive friendly display + crisp readable sans + rounded mono */
+  --font-display: 'Fredoka', 'Trebuchet MS', 'Avenir Next Rounded', 'Arial Rounded MT Bold', ui-rounded, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', 'Nunito', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* Warm craft-tabletop subtle dot background */
+.tabletop-bg {
+  background-color: var(--color-cream);
+  background-image: radial-gradient(rgba(30, 36, 48, 0.08) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+/* Butter-yellow quirky contraption body */
+.toy-machine {
+  background: linear-gradient(180deg, #fce280 0%, #f6d055 100%);
+  border: 2.5px solid var(--color-ink);
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -4px 0 rgba(206, 155, 24, 0.45),
+    0 6px 0 var(--color-ink);
+}
+
+/* Recessed toy viewing window */
+.toy-window {
+  background-color: var(--color-paper);
+  border: 2.5px solid var(--color-ink);
+  box-shadow: inset 0 4px 0 rgba(30, 36, 48, 0.08);
+}
+
+/* Detective's investigation notebook page */
+.detective-notebook {
+  background-color: var(--color-paper);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 27px,
+    rgba(181, 165, 134, 0.22) 28px
+  );
+  border: 2px solid var(--color-ink);
+  box-shadow: 0 4px 0 rgba(30, 36, 48, 0.14);
+}
+
+/* Chunky physical puzzle piece (domino / wooden block feel) */
+.puzzle-piece {
+  background-color: var(--color-paper);
+  border: 2px solid var(--color-ink);
+  box-shadow:
+    inset 0 -3px 0 #ebe1cc,
+    0 4px 0 var(--color-ink);
+}
+
+.puzzle-piece:hover:not(:disabled) {
+  transform: translateY(-3px) rotate(-1deg);
+  box-shadow:
+    inset 0 -3px 0 #ebe1cc,
+    0 7px 0 var(--color-ink);
+}
+
+.puzzle-piece:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 -1px 0 #ebe1cc,
+    0 2px 0 var(--color-ink);
+}
+
+.puzzle-piece-tested {
+  background-color: var(--color-paper-warm);
+  border: 2px dashed rgba(30, 36, 48, 0.28);
+  box-shadow: none;
+}
+
+/* Chunky tactile toy CTA button */
+.toy-button {
+  border: 2.5px solid var(--color-ink);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.4),
+    0 4px 0 var(--color-ink);
+}
+
+.toy-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.5),
+    0 6px 0 var(--color-ink);
+}
+
+.toy-button:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 2px 0 var(--color-ink);
+}
+
+@keyframes toy-wiggle {
+  0%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+  25% {
+    transform: rotate(-1.8deg) scale(1.015);
+  }
+  50% {
+    transform: rotate(1.8deg) scale(0.99);
+  }
+  75% {
+    transform: rotate(-1.2deg) scale(1.01);
+  }
+}
+
+@keyframes piece-pop-in {
+  0% {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.8);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(2px) scale(1.05);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes stamp-pop {
+  0% {
+    opacity: 0;
+    transform: scale(1.3) rotate(-6deg);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(0.94) rotate(-2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-2deg);
+  }
+}
+
+@keyframes chip-bounce {
+  0% {
+    opacity: 0;
+    transform: scale(0.82);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes antenna-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+.animate-toy-wiggle {
+  animation: toy-wiggle 320ms ease-in-out infinite;
+}
+
+.animate-piece-pop {
+  animation: piece-pop-in 240ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.animate-stamp-pop {
+  animation: stamp-pop 240ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.animate-chip-bounce {
+  animation: chip-bounce 240ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.animate-antenna-bob {
+  animation: antenna-bob 2.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-toy-wiggle,
+  .animate-piece-pop,
+  .animate-stamp-pop,
+  .animate-chip-bounce,
+  .animate-antenna-bob {
+    animation: none;
+  }
+
+  .puzzle-piece:hover:not(:disabled),
+  .puzzle-piece:active:not(:disabled),
+  .toy-button:hover:not(:disabled),
+  .toy-button:active:not(:disabled) {
+    transform: none;
+  }
+}
